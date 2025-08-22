@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Detail</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f9fb;
+      display: flex;
+      justify-content: center;
+      padding: 40px;
+    }
+
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 500px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .info {
+      margin-bottom: 10px;
+    }
+
+    .info strong {
+      display: inline-block;
+      width: 130px;
+    }
+
+    .back {
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    .back a {
+      text-decoration: none;
+      color: #007bff;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="studentCard">
+    <h2>Student Details</h2>
+    <div id="infoContainer"></div>
+    <div class="back"><a href="index.html">← Back to Registration</a></div>
+    <div class="back"><a href="datatable.html">← Back to Student list</a></div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = 'https://qgogttuweaplxelmorkx.supabase.co';
+   const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFnb2d0dHV3ZWFwbHhlbG1vcmt4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTM1NDQ0ODYsImV4cCI6MjA2OTEyMDQ4Nn0.NY1S4g4mlnwdX3Jltd7Ifr-5t9I0GTHu6ID0oZ6u5OQ';
+
+  const client = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  console.log(client);
+    const urlParams = new URLSearchParams(window.location.search);
+    const rollParam = urlParams.get('roll');
+
+    const students = JSON.parse(localStorage.getItem("studentsWithRoll")) || [];
+    const student = students.find(s => s.rollNo === rollParam);
+
+    const container = document.getElementById("infoContainer");
+
+    if (student) {
+      container.innerHTML = `
+        <div class="info"><strong>Roll No:</strong> ${student.rollNo}</div>
+        <div class="info"><strong>Name:</strong> ${student.name}</div>
+        <div class="info"><strong>Father Name:</strong> ${student.fatherName}</div>
+        <div class="info"><strong>Date of Birth:</strong> ${student.dob}</div>
+        <div class="info"><strong>CNIC:</strong> ${student.cnic}</div>
+        <div class="info"><strong>Gender:</strong> ${student.gender}</div>
+        <div class="info"><strong>Course:</strong> ${student.course}</div>
+        <div class="info"><strong>Contact:</strong> ${student.contact}</div>
+        <div class="info"><strong>Email:</strong> ${student.email}</div>
+        <div class="info"><strong>Address:</strong> ${student.address}</div>
+      `;
+    } else {
+      container.innerHTML = `<div style="color:red;">Student not found!</div>`;
+    }
+  </script>
+
+</body>
+</html>

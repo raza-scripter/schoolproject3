@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Students Table Dropdown</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f7fb;
+      padding: 30px;
+    }
+    .navbar {
+      background: rgb(4, 182, 247);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 40px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .navbar .logo {
+      font-size: 22px;
+      font-weight: bold;
+      color: white;
+      letter-spacing: 1px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 25px;
+      align-items: center;
+    }
+    .nav-links a {
+      color: white;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover {
+      color: #222;
+    }
+    .dropdown {
+      position: relative;
+    }
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: white;
+      min-width: 150px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      border-radius: 6px;
+      z-index: 1000;
+    }
+    .dropdown-content a {
+      display: block;
+      padding: 10px;
+      color: #333;
+      text-align: left;
+    }
+    .dropdown-content a:hover {
+      background: #f0f0f0;
+    }
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    /* Auth buttons */
+    .auth-buttons {
+      display: flex;
+      gap: 15px;
+    }
+    .auth-buttons a {
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 500;
+      transition: background 0.3s;
+    }
+    .auth-buttons .login {
+      background: white;
+      color: rgb(4, 182, 247);
+    }
+    .auth-buttons .login:hover {
+      background: #e6f8ff;
+    }
+    .auth-buttons .signup {
+      background: #333;
+      color: white;
+    }
+    .auth-buttons .signup:hover {
+      background: #111;
+    }
+
+
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    th, td {
+      padding: 10px;
+      text-align: center;
+      border: 1px solid #ddd;
+    }
+
+    th {
+      background-color: #007bff;
+      color: white;
+    }
+
+    select {
+      padding: 6px;
+      width: 100%;
+      font-size: 14px;
+    }
+
+    .roll-select {
+      cursor: pointer;
+      color: #007bff;
+    }
+    .left-panel{
+      width: 200px;
+      height: 200px;
+
+    }
+    #image{
+      width: 200px;
+      height: 200px;
+    }
+  </style>
+</head>
+<body>
+  <body>
+    <nav class="navbar">
+    <div class="logo">My College</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="contact.html">Contact Us</a>
+      <a href="gallery.html">Gallery</a>
+      <div class="dropdown">
+        <a href="#">Branch ▾</a>
+        <div class="dropdown-content">
+          <a href="East.html">East campus</a>
+          <a href="west.html">West campus</a>
+          <a href="North.html">North campus</a>
+          <a href="south.html">South campus</a>
+        </div>
+      </div>
+    </div>
+    <div class="auth-buttons">
+      <a href="#" class="login">Login</a>
+      <a href="#" class="signup">Signup</a>
+    </div>
+  </nav>
+
+  
+  <div class="left-panel">
+    <img src="logo.jpg" id="image" alt="School Logo">
+    
+  </div>
+
+  <h2 style="text-align:center;">Student Records (Dropdown View)</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>S.No</th>
+        <th>Name</th>
+        <th>Father Name</th>
+        <th>DOB</th>
+        <th>CNIC</th>
+        <th>Gender</th>
+        <th>Course</th>
+        <th>Contact</th>
+        <th>Email</th>
+        <th>Address</th>
+        <th>Roll No</th>
+      </tr>
+    </thead>
+    <tbody id="tableBody">
+      <tr id="dropdownRow">
+        
+      </tr>
+    </tbody>
+  </table>
+
+  <script>
+    const SUPABASE_URL = 'https://qgogttuweaplxelmorkx.supabase.co';
+   const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFnb2d0dHV3ZWFwbHhlbG1vcmt4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTM1NDQ0ODYsImV4cCI6MjA2OTEyMDQ4Nn0.NY1S4g4mlnwdX3Jltd7Ifr-5t9I0GTHu6ID0oZ6u5OQ';
+
+  const client = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  console.log(client);
+    const students = JSON.parse(localStorage.getItem("students")) || [];
+
+    
+    const studentsWithRoll = students.map((s, i) => ({
+      ...s,
+      rollNo: `ROLL-${i + 1}`
+    }));
+
+    
+    localStorage.setItem("studentsWithRoll", JSON.stringify(studentsWithRoll));
+
+    const createDropdown = (list, key) => {
+      let html = `<select>`;
+      list.forEach(item => {
+        html += `<option>${item[key]}</option>`;
+      });
+      html += `</select>`;
+      return html;
+    };
+
+    const tableRow = document.getElementById("dropdownRow");
+
+    if (studentsWithRoll.length > 0) {
+      tableRow.innerHTML = `
+        <td>1</td>
+        <td>${createDropdown(studentsWithRoll, "name")}</td>
+        <td>${createDropdown(studentsWithRoll, "fatherName")}</td>
+        <td>${createDropdown(studentsWithRoll, "dob")}</td>
+        <td>${createDropdown(studentsWithRoll, "cnic")}</td>
+        <td>${createDropdown(studentsWithRoll, "gender")}</td>
+        <td>${createDropdown(studentsWithRoll, "course")}</td>
+        <td>${createDropdown(studentsWithRoll, "contact")}</td>
+        <td>${createDropdown(studentsWithRoll, "email")}</td>
+        <td>${createDropdown(studentsWithRoll, "address")}</td>
+        <td>
+          <select onchange="goToDetails(this)">
+            <option disabled selected>Choose</option>
+            ${studentsWithRoll.map(s => `<option value="${s.rollNo}">${s.rollNo}</option>`).join('')}
+          </select>
+        </td>
+      `;
+    }
+
+    function goToDetails(select) {
+      const roll = select.value;
+      window.location.href = `studentdata.html?roll=${roll}`;
+    }
+  </script>
+
+</body>
+</html>

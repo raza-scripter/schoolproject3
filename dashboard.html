@@ -1,0 +1,140 @@
+<!-- <!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <header>
+            <h1>Welcome, <span id="studentName"></span></h1>
+            <button id="logoutBtn">Logout</button>
+        </header>
+        <br><br>
+        <div class="student-info">
+            <div class="info-card">
+                <h2>Your Student ID</h2>
+                <div class="student-id" id="studentId"></div>
+                <div class="qr-code" id="qrCode"></div>
+            </div>
+            
+            <button id="generateCardBtn">Generate Student Card</button>
+        </div>
+    </div>
+
+    <script src="js/qrcode.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html> 
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard</title>
+  <link rel="stylesheet" href="css/dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div class="dashboard-container">
+    <header>
+      <h1>Welcome, <span id="studentName"></span></h1>
+      <button id="logoutBtn">Logout</button>
+    </header>
+    <br><br>
+    <div class="student-info">
+      <div class="info-card">
+        <h2>Your Student ID</h2>
+        <div class="student-id" id="studentId"></div>
+        <div class="qr-code" id="qrCode"></div>
+      </div>
+      
+      <button id="generateCardBtn">Generate Student Card</button>
+    </div>
+
+    <!-- Student Card Section
+    <div id="studentCard" class="student-card" style="display:none;">
+      <h2>🎓 Student Card</h2>
+      <p><strong>Name:</strong> <span id="cardName"></span></p>
+      <p><strong>Email:</strong> <span id="cardEmail"></span></p>
+      <p><strong>Student ID:</strong> <span id="cardId"></span></p>
+      <div id="cardQr"></div>
+    </div>
+  </div>
+
+  <!-- QR Generator 
+  <script src="js/qrcode.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard</title>
+  <link rel="stylesheet" href="css/dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">My College</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="contact.html">Contact Us</a>
+      <a href="gallery.html">Gallery</a>
+      <div class="dropdown">
+        <a href="#">Branch ▾</a>
+        <div class="dropdown-content">
+          <a href="East.html">East campus</a>
+          <a href="west.html">West campus</a>
+          <a href="North.html">North campus</a>
+          <a href="south.html">South campus</a>
+        </div>
+      </div>
+    </div>
+    <div class="auth-buttons">
+      <a href="#" class="login">Login</a>
+      <a href="#" class="signup">Signup</a>
+    </div>
+  </nav>
+  <div class="dashboard-container">
+    <header>
+      <h1>Welcome, <span id="studentName"></span></h1>
+      <button id="logoutBtn">Logout</button>
+    </header>
+
+    <div class="student-info">
+      <div class="info-card">
+        <h2>Your Student ID</h2>
+        <div class="student-id" id="studentId"></div>
+        <div class="qr-code" id="qrCode"></div>
+      </div>
+      <button id="generateCardBtn">Generate Student Card</button>
+    </div>
+
+    <!-- Student Card -->
+    <div id="studentCard" class="student-card" style="display:none;">
+      <h2>🎓 Student Card</h2>
+      <img id="collegeLogo" src="images/college-logo.png" alt="College Logo" width="100">
+      <div class="card-content">
+        <img id="cardPhoto" src="" alt="Student Photo" width="120" style="border-radius:50%;"><br>
+        <p><strong>Name:</strong> <span id="cardName"></span></p>
+        <p><strong>Email:</strong> <span id="cardEmail"></span></p>
+        <p><strong>Course:</strong> <span id="cardCourse"></span></p>
+        <p><strong>Student ID:</strong> <span id="cardId"></span></p>
+        <div id="cardQr"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QR Code Generator -->
+  <script src="js/qrcode.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

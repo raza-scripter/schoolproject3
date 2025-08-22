@@ -1,0 +1,370 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration</title>
+    <link rel="stylesheet" href="css/register.css">
+    
+</head>
+<body>
+  <div class="registration-container">
+    <h1>Student Registration Form</h1>
+    <form id="studentForm">
+      
+      <div class="form-group">
+        <label for="name">Full Name:</label>
+        <input type="text" id="name" required>
+      </div>
+
+      <div class="form-group">
+        <label for="fatherName">Father's Name:</label>
+        <input type="text" id="fatherName" required>
+      </div>
+
+      <div class="form-group">
+        <label for="cnic">CNIC:</label>
+        <input type="text" id="cnic" maxlength="13" pattern="[0-9]{13}" placeholder="Enter 13-digit CNIC" required>
+      </div>
+
+      <div class="form-group">
+        <label for="dob">Date of Birth:</label>
+        <input type="date" id="dob" required>
+      </div>
+
+      <div class="form-group">
+        <label>Gender:</label>
+        <div class="gender-options">
+          <label><input type="radio" name="gender" value="Male" required> Male</label>
+          <label><input type="radio" name="gender" value="Female"> Female</label>
+          <label><input type="radio" name="gender" value="Other"> Other</label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="address">Address:</label>
+        <textarea id="address" required></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="branch">School Branch:</label>
+        <select id="branch" required>
+          <option value="">-- Select Branch --</option>
+          <option>North Campus</option>
+          <option>South Branch</option>
+          <option>East Branch</option>
+          <option>West Campus</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="photo">Student Photo:</label>
+        <input type="file" id="photo" accept="image/png, image/jpeg" required>
+        <small style="color:#666;">(Only JPG/PNG, max size 2MB)</small>
+        <div id="preview"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="mobile">Mobile Number:</label>
+        <input type="text" id="mobile" maxlength="11" pattern="[0-9]{11}" placeholder="Enter 11-digit number" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address:</label>
+        <input type="email" id="email" required>
+      </div>
+
+      <button type="submit" class="submit-btn">Submit</button>
+    </form>
+  </div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/register.js"></script>
+</body>
+</html> -->
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Registration</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #3aeaf0;
+      display: flex;
+      min-height: 100vh;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .container {
+      display: flex;
+      width: 100%;
+      max-width: 1100px;
+      margin: auto;
+      box-shadow: 0 6px 24px rgba(42, 20, 85, 0.08);
+      border-radius: 12px;
+      overflow: hidden;
+      background: white;
+    }
+    .left-panel {
+      background-color: #04fa9c;
+      color: rgb(7, 7, 7);
+      flex: 1;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .left-panel img { max-width: 140px; margin-bottom: 20px; border-radius: 8px; }
+    .left-panel h1 { font-size: 20px; text-align: center; margin:0; }
+    .right-panel { flex: 2; padding: 28px; }
+    .right-panel h2 { margin-bottom: 18px; color: #333; text-align: center; }
+    .form-group { margin-bottom: 12px; }
+    label { font-weight: 600; display:block; margin-bottom:6px; }
+    input[type="text"], input[type="email"], input[type="date"], select, textarea {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #b880ff;
+      font-size: 14px;
+    }
+    .gender-options { display:flex; gap:12px; align-items:center; }
+    button {
+      background-color: #007bff;
+      color: white;
+      padding: 12px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 14px;
+    }
+    button[disabled] { opacity: 0.6; cursor: not-allowed; }
+    .success-msg { color: green; text-align: center; margin-top: 12px; font-weight: 700; }
+    .error-msg { color: #d33; text-align: center; margin-top: 12px; font-weight: 700; }
+    /* Image upload controls */
+    .image-row { display:flex; gap:12px; align-items:center; }
+    #imageLabel {
+      display: inline-block;
+      background: #007bff;
+      color: white;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    #imageLabel:hover { background:#0056b3; }
+    #imagePreview {
+      width: 1.5in; 
+      height: 1.5in;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      overflow: hidden;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background: #fafafa;
+    }
+    #imagePreview img { width:100%; height:100%; object-fit:cover; display:block; }
+    @media(max-width:880px) {
+      .container { flex-direction:column; max-width: 720px; }
+      .left-panel, .right-panel { width:100%; flex:unset; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="left-panel">
+    <img src="logo.jpg" alt="School Logo">
+    <h1>ABC Technical Training Center</h1>
+  </div>
+   
+  <div class="right-panel">
+    <h2>Student Registration Form</h2>
+    <form id="studentForm">
+      <div class="form-group"><label>Full Name</label><input type="text" id="name" required /></div>
+      <div class="form-group"><label>Father's Name</label><input type="text" id="fatherName" required /></div>
+      <div class="form-group"><label>Date of Birth</label><input type="date" id="dob" required /></div>
+      <div class="form-group"><label>CNIC</label><input type="text" id="cnic" maxlength="13" pattern="[0-9]{13}" placeholder="Enter 13-digit CNIC" required /></div>
+      <div class="form-group">
+        <label>Gender</label>
+        <div class="gender-options">
+          <label><input type="radio" name="gender" value="Male" required /> Male</label>
+          <label><input type="radio" name="gender" value="Female" /> Female</label>
+          <label><input type="radio" name="gender" value="Other" /> Other</label>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Course</label>
+        <select id="course" required>
+          <option value="">Select Course</option>
+          <option value="Electrician">Electrician</option>
+          <option value="Mobile Repair">Mobile Repair</option>
+          <option value="AC Repair">AC Repair</option>
+          <option value="Plumber">Plumber</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Mobile Number</label><input type="text" id="contact" maxlength="11" pattern="[0-9]{11}" placeholder="Enter 11-digit number" required /></div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="email" required />
+        <div id="emailError" style="color:red; font-size:14px; margin-top:4px;"></div>
+      </div>
+      <div class="form-group"><label>Address</label><textarea id="address" rows="3" required></textarea></div>
+      <div class="form-group"><label>Roll number</label><input type="text" id="rollNum" required></div>
+      
+      <!-- Image upload -->
+     <div class="form-group">
+          <label>Student Picture</label>
+          <div class="image-row">
+            <label id="imageLabel" for="Image">Choose Image</label>
+            <input id="Image" type="file" accept="image/*" style="display:none;" required>
+            <div id="imagePreview"><span style="font-size:12px;color:#666;">1.5&quot; × 1.5&quot;</span></div>
+          </div>
+        </div>
+
+      <button type="submit" id="submitBtn">Register</button>
+      <button type="button" style="margin-top:8px;"><a href="datatable.html" style="color:white; text-decoration:none;"> Student Data</a></button>
+
+      <div class="success-msg" id="successMsg"></div>
+      <div class="error-msg" id="globalError"></div>
+    </form>
+  </div>
+</div>
+
+<script>
+  const SUPABASE_URL = 'https://qgogttuweaplxelmorkx.supabase.co';
+  const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFnb2d0dHV3ZWFwbHhlbG1vcmt4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTM1NDQ0ODYsImV4cCI6MjA2OTEyMDQ4Nn0.NY1S4g4mlnwdX3Jltd7Ifr-5t9I0GTHu6ID0oZ6u5OQ';
+  const client = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  console.log(client);
+  
+
+  const form = document.getElementById("studentForm");
+  const submitBtn = document.getElementById("submitBtn");
+  const successMsg = document.getElementById("successMsg");
+  const globalError = document.getElementById("globalError");
+  const emailError = document.getElementById("emailError");
+
+  const imageInput = document.getElementById("Image");
+  const imageLabel = document.getElementById("imageLabel");
+  const imagePreview = document.getElementById("imagePreview");
+
+  imageInput.addEventListener("change", function() {
+    const file = this.files[0];
+    if (file) {
+      imageLabel.textContent = "Upload your image";
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        imagePreview.innerHTML = "";
+        const img = document.createElement("img");
+        img.src = e.target.result;
+        imagePreview.appendChild(img);
+      };
+      reader.readAsDataURL(file);
+    }
+  });
+
+  form.addEventListener("submit", async function(e) {
+    e.preventDefault();
+    successMsg.textContent = "";
+    globalError.textContent = "";
+    emailError.textContent = "";
+    submitBtn.disabled = true;
+
+    const name = document.getElementById("name").value.trim();
+    const fatherName = document.getElementById("fatherName").value.trim();
+    const dob = document.getElementById("dob").value;
+    const cnic = document.getElementById("cnic").value.trim();
+    const genderEl = document.querySelector('input[name="gender"]:checked');
+    const gender = genderEl ? genderEl.value : "";
+    const course = document.getElementById("course").value;
+    const contact = document.getElementById("contact").value.trim();
+    const email = document.getElementById("email").value.trim().toLowerCase();
+    const address = document.getElementById("address").value.trim();
+    const rollNum = document.getElementById("rollNum").value.trim();
+
+    if (!gender) {
+      globalError.textContent = "Please select a gender.";
+      submitBtn.disabled = false;
+      return;
+    }
+    const localStudents = JSON.parse(localStorage.getItem("students")) || [];
+    if (localStudents.some(s => s.email === email)) {
+      emailError.textContent = "This email is already registered (local).";
+      submitBtn.disabled = false;
+      return;
+    }
+    try {
+      const { data: existing } = await client
+        .from("studentregistration")
+        .select("email")
+        .eq("email", email)
+        .limit(1)
+        .maybeSingle();
+      if (existing && existing.email) {
+        emailError.textContent = "This email is already registered (Supabase).";
+        submitBtn.disabled = false;
+        return;
+      }
+    } catch (err) { console.error(err); }
+
+    // Upload image to Supabase Storage
+    let imageUrl = "";
+    if (imageInput.files.length > 0) {
+      const file = imageInput.files[0];
+      const fileName = `${Date.now()}_${file.name}`;
+
+      const { error: uploadErr } = await client.storage
+        .from("studentpicture") // 👈 apna bucket name yahan likho
+        .upload(fileName, file, {
+          cacheControl: "3600",
+          upsert: false
+        });
+
+      if (uploadErr) {
+        globalError.textContent = "Image upload failed: " + uploadErr.message;
+        submitBtn.disabled = false;
+        return;
+      }
+
+      // Get public URL
+      const { data } = client.storage.from("studentpicture").getPublicUrl(fileName);
+      imageUrl = data.publicUrl;
+    }
+
+    const student = {
+      name, fatherName, dob, cnic, gender,
+      course, contact, email, address, rollNum,
+      image: imageUrl
+    };
+
+    localStudents.push(student);
+    localStorage.setItem("students", JSON.stringify(localStudents));
+
+    const { error: insertErr } = await client.from("studentregistration").insert([student]);
+    if (insertErr) {
+      globalError.textContent = "Failed to save to Supabase: " + insertErr.message;
+      submitBtn.disabled = false;
+      return;
+    }
+    successMsg.textContent = "Student registered successfully!";
+    form.reset();
+    imagePreview.innerHTML = '<span style="font-size:12px;color:#555;">1.5" × 1.5"</span>';
+    imageLabel.textContent = "Choose Image";
+    submitBtn.disabled = false;
+  });
+</script>
+
+</body>
+</html>
